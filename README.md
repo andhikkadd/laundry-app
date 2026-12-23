@@ -56,38 +56,6 @@ Sistem ini memiliki dua portal utama:
    ```bash
    npm run dev
    ```
-7. Buka [http://localhost:3000](http://localhost:3500) di peramban Anda.
+7. Buka [http://localhost:3000](http://localhost:3500).
 
 ---
-
-## 🚀 Panduan Manual Deployment ke Google Cloud Console
-
-Aplikasi ini sudah dilengkapi dengan berkas `Dockerfile` multi-stage dan `cloudbuild.yaml` untuk memudahkan integrasi dengan Google Cloud Platform (GCP).
-
-### Langkah 1: Siapkan Database Google Cloud SQL (PostgreSQL)
-1. Buka Google Cloud Console dan masuk ke menu **SQL**.
-2. Klik **Create Instance** -> pilih **PostgreSQL**.
-3. Konfigurasikan nama instansi, password root, dan pilih lokasi terdekat (misal `asia-southeast2` untuk Jakarta).
-4. Buat database baru bernama `bilasin` di dalam instansi tersebut.
-5. Konfigurasikan koneksi agar dapat diakses secara publik (Authorized Networks) atau gunakan Cloud SQL Auth Proxy.
-
-### Langkah 2: Buat Repositori di Artifact Registry
-1. Masuk ke menu **Artifact Registry**.
-2. Klik **Create Repository**.
-3. Beri nama repositori: `bilasin-repo`.
-4. Pilih format: **Docker**.
-5. Pilih lokasi: `asia-southeast2` (Jakarta).
-
-### Langkah 3: Deploy Menggunakan Cloud Build & Cloud Run
-Anda dapat mendeploy otomatis lewat Cloud Shell dengan memicu build:
-```bash
-gcloud builds submit --config=cloudbuild.yaml --substitutions=_AR_REPO="washgo-repo",_RUN_REGION="asia-southeast2",_AR_REGION="asia-southeast2"
-```
-
-### Langkah 4: Konfigurasi Environment Variables di Cloud Run
-Setelah container berhasil di-deploy ke **Cloud Run**, buka konfigurasi service **bilasin** dan tambahkan variabel lingkungan berikut:
-- `DATABASE_URL`: URL koneksi PostgreSQL instansi Cloud SQL Anda.
-- `JWT_SECRET`: Kode rahasia JWT yang kuat untuk keamanan token admin.
-- `APP_URL`: Domain url publik instansi Cloud Run Anda (contoh `https://bilasin-xxxx-as.a.run.app`).
-
-Pilihlah opsi **Allow unauthenticated invocations** agar pelanggan umum dapat mengakses pelacakan resi tanpa login.
